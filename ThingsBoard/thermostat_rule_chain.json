@@ -1,0 +1,893 @@
+{
+  "ruleChain": {
+    "name": "Thermostat Rule Chain",
+    "type": "CORE",
+    "firstRuleNodeId": null,
+    "root": false,
+    "debugMode": false,
+    "configuration": null,
+    "additionalInfo": {
+      "description": ""
+    }
+  },
+  "metadata": {
+    "version": 154,
+    "firstNodeIndex": null,
+    "nodes": [
+      {
+        "type": "org.thingsboard.rule.engine.debug.TbMsgGeneratorNode",
+        "name": "TELEMETRY REQUEST",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1747730888766
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 2,
+        "configuration": {
+          "msgCount": 0,
+          "periodInSeconds": 10,
+          "scriptLang": "JS",
+          "jsScript": "var msg = {  };\nvar metadata = { };\nvar msgType = \"POST_TELEMETRY_REQUEST\";\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };",
+          "tbelScript": "var msg = { temp: 42, humidity: 77 };\nvar metadata = { data: 40 };\nvar msgType = \"POST_TELEMETRY_REQUEST\";\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };",
+          "originatorId": "0de8dda0-ff31-11ef-b2fd-779b178049ec",
+          "originatorType": "DEVICE"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 50,
+          "layoutY": 150
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.metadata.TbGetAttributesNode",
+        "name": "Get Shared Attributes",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "tellFailureIfAbsent": true,
+          "fetchTo": "METADATA",
+          "clientAttributeNames": [],
+          "sharedAttributeNames": [
+            "Vacation",
+            "Sleep",
+            "Eco",
+            "state",
+            "temperature",
+            "temperature1",
+            "temperature3",
+            "temperature2",
+            "temperature4",
+            "temperature5",
+            "temperature6",
+            "startTime1",
+            "startTime2",
+            "startTime3",
+            "startTime4",
+            "startTime5",
+            "startTime6",
+            "endTime1",
+            "endTime2",
+            "endTime3",
+            "endTime4",
+            "endTime5",
+            "endTime6",
+            "Scheduler",
+            "Comfort"
+          ],
+          "serverAttributeNames": [],
+          "latestTsKeyNames": [],
+          "getLatestValueWithTs": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 81,
+          "layoutY": 268
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Check Vacation",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return metadata['shared_Vacation'] === 'true';",
+          "tbelScript": "return metadata['shared_Vacation'] === 'true';"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 370,
+          "layoutY": 122
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Vacation Script",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1758095185682
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var check_sleep = metadata['shared_Sleep'];\nvar check_eco = metadata['shared_Eco'];\nvar check_scheduler = metadata['shared_Scheduler'];\nvar check_comfort = metadata['shared_Comfort'];\nvar state = metadata['shared_state'];\n\nif(state == 'cooler')\n{\n    if(check_eco == 'false' && check_sleep == 'false' && check_scheduler == 'false' && check_comfort == 'false')\n    {\n        msg.temperature = 29;\n    }\n}\n\nif(state == 'heater')\n{\n    if(check_eco == 'false' && check_sleep == 'false' && check_scheduler == 'false' && check_comfort == 'false')\n    {\n        msg.temperature = 16;\n    }\n}\n\nreturn {msg: msg, metadata: metadata, msgType: msgType};",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 769,
+          "layoutY": 130
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+        "name": "Save Timeseries",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1747730872083
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "defaultTTL": 0,
+          "skipLatestPersistence": false,
+          "useServerTs": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1131,
+          "layoutY": 128
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Check Eco",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1747730872083
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return metadata['shared_Eco'] === 'true';",
+          "tbelScript": "return msg.temperature > 20;"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 407,
+          "layoutY": 210
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Eco Script",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1758095185682
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var check_vacation = metadata['shared_Vacation'];\nvar check_sleep = metadata['shared_Sleep'];\nvar check_comfort = metadata['shared_Comfort'];\nvar check_scheduler = metadata['shared_Scheduler'];\nvar state = metadata['shared_state'];\n\nif(state == 'cooler')\n{\n    if(check_vacation == 'false' && check_sleep == 'false' && check_scheduler == 'false' && check_comfort == 'false')\n    {\n        msg.temperature = 27;\n    }\n}\n\nif(state == 'heater')\n{\n    if(check_vacation == 'false' && check_sleep == 'false' && check_scheduler == 'false' && check_comfort == 'false')\n    {\n        msg.temperature = 18;\n    }\n}\n\nreturn {msg: msg, metadata: metadata, msgType: msgType};",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 767,
+          "layoutY": 211
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+        "name": "Save Timeseries",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1747730872083
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "defaultTTL": 0,
+          "skipLatestPersistence": false,
+          "useServerTs": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1126,
+          "layoutY": 211
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Check Sleep",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1747730872083
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return metadata['shared_Sleep'] === 'true';",
+          "tbelScript": "return msg.temperature > 20;"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 411,
+          "layoutY": 298
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+        "name": "Save Timeseries",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1747730872083
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "defaultTTL": 0,
+          "skipLatestPersistence": false,
+          "useServerTs": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1118,
+          "layoutY": 292
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Scheduler Script",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1758096213438
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var now = new Date();\n\nvar VacationMode = metadata['shared_Vacation'];\nvar EcoMode = metadata['shared_Eco'];\nvar SleepMode = metadata['shared_Sleep'];\nvar ComfortMode = metadata['shared_Comfort'];\nvar SchedulerMode = metadata['shared_Scheduler'];\n\n\nif(SchedulerMode == 'true' && VacationMode == 'false' && EcoMode == 'false' && SleepMode == 'false' && ComfortMode == 'false')\n{\n    var startDate1 = metadata['shared_startTime1'] ; // for local Time\n    var endDate1 = metadata['shared_endTime1']; // for local Time\n    var temp1 = parseFloat(metadata['shared_temperature1']);\n\n    var startDate2 = metadata['shared_startTime2'] ; // for local Time\n    var endDate2 = metadata['shared_endTime2']; // for local Time\n    var temp2 = parseFloat(metadata['shared_temperature2']);\n    \n    var startDate3 = metadata['shared_startTime3'] ; // for local Time\n    var endDate3 = metadata['shared_endTime3']; // for local Time\n    var temp3 = parseFloat(metadata['shared_temperature3']);\n    \n    var startDate4 = metadata['shared_startTime4'] ; // for local Time\n    var endDate4 = metadata['shared_endTime4']; // for local Time\n    var temp4 = parseFloat(metadata['shared_temperature4']);\n    \n    var startDate5 = metadata['shared_startTime5'] ; // for local Time\n    var endDate5 = metadata['shared_endTime5']; // for local Time\n    var temp5 = parseFloat(metadata['shared_temperature5']);\n    \n    var startDate6 = metadata['shared_startTime6'] ; // for local Time\n    var endDate6 = metadata['shared_endTime6']; // for local Time\n    var temp6 = parseFloat(metadata['shared_temperature6']);\n\n    var parts_start1 = startDate1.split(\":\");\n    var targetStartHours1 = parseInt(parts_start1[0], 10) - 3; \n    var targetStartMinutes1 = parseInt(parts_start1[1], 10);\n    var targetStartTotalMinutes1 = targetStartHours1 * 60 + targetStartMinutes1;\n    \n    var parts_end1 = endDate1.split(\":\");\n    var targetEndHours1 = parseInt(parts_end1[0], 10) - 3; \n    var targetEndMinutes1 = parseInt(parts_end1[1], 10);\n    var targetEndTotalMinutes1 = targetEndHours1 * 60 + targetEndMinutes1;\n    \n    var parts_start2 = startDate2.split(\":\");\n    var targetStartHours2 = parseInt(parts_start2[0], 10) - 3; \n    var targetStartMinutes2 = parseInt(parts_start2[1], 10);\n    var targetStartTotalMinutes2 = targetStartHours2 * 60 + targetStartMinutes2;\n    \n    var parts_end2 = endDate2.split(\":\");\n    var targetEndHours2 = parseInt(parts_end2[0], 10) - 3; \n    var targetEndMinutes2 = parseInt(parts_end2[1], 10);\n    var targetEndTotalMinutes2 = targetEndHours2 * 60 + targetEndMinutes2;\n    \n    var parts_start3 = startDate3.split(\":\");\n    var targetStartHours3 = parseInt(parts_start3[0], 10) - 3; \n    var targetStartMinutes3 = parseInt(parts_start3[1], 10);\n    var targetStartTotalMinutes3 = targetStartHours3 * 60 + targetStartMinutes3;\n    \n    var parts_end3 = endDate3.split(\":\");\n    var targetEndHours3 = parseInt(parts_end3[0], 10) - 3; \n    var targetEndMinutes3 = parseInt(parts_end3[1], 10);\n    var targetEndTotalMinutes3 = targetEndHours3 * 60 + targetEndMinutes3;\n    \n    var parts_start4 = startDate4.split(\":\");\n    var targetStartHours4 = parseInt(parts_start4[0], 10) - 3; \n    var targetStartMinutes4 = parseInt(parts_start4[1], 10);\n    var targetStartTotalMinutes4 = targetStartHours4 * 60 + targetStartMinutes4;\n    \n    var parts_end4 = endDate4.split(\":\");\n    var targetEndHours4 = parseInt(parts_end4[0], 10) - 3; \n    var targetEndMinutes4 = parseInt(parts_end4[1], 10);\n    var targetEndTotalMinutes4 = targetEndHours4 * 60 + targetEndMinutes4;\n    \n    var parts_start5 = startDate5.split(\":\");\n    var targetStartHours5 = parseInt(parts_start5[0], 10) - 3; \n    var targetStartMinutes5 = parseInt(parts_start5[1], 10);\n    var targetStartTotalMinutes5 = targetStartHours5 * 60 + targetStartMinutes5;\n    \n    var parts_end5 = endDate5.split(\":\");\n    var targetEndHours5 = parseInt(parts_end5[0], 10) - 3; \n    var targetEndMinutes5 = parseInt(parts_end5[1], 10);\n    var targetEndTotalMinutes5 = targetEndHours5 * 60 + targetEndMinutes5;\n    \n    var parts_start6 = startDate6.split(\":\");\n    var targetStartHours6 = parseInt(parts_start6[0], 10) - 3; \n    var targetStartMinutes6 = parseInt(parts_start6[1], 10);\n    var targetStartTotalMinutes6 = targetStartHours6 * 60 + targetStartMinutes6;\n    \n    var parts_end6 = endDate6.split(\":\");\n    var targetEndHours6 = parseInt(parts_end6[0], 10) - 3; \n    var targetEndMinutes6 = parseInt(parts_end6[1], 10);\n    var targetEndTotalMinutes6 = targetEndHours6 * 60 + targetEndMinutes6;\n    \n    var currentHours = now.getHours();\n    var currentMinutes = now.getMinutes();\n    var currentDay = now.getDay();\n    var currentTotalMinutes = currentHours * 60 + currentMinutes;\n\n//msg.current = currentDay;\n//msg.start = targetStartTotalMinutes;\n//msg.end = targetEndTotalMinutes;\n//msg.now = now; \n\n    if(currentDay > 0 && currentDay <= 5)\n    {\n        if(targetStartTotalMinutes1 <= currentTotalMinutes && targetEndTotalMinutes1 >= currentTotalMinutes) {\n            metadata['sendTemp'] = 'true';\n            msg.temperature = temp1;\n        }\n        else if(targetStartTotalMinutes2 <= currentTotalMinutes && targetEndTotalMinutes2 >= currentTotalMinutes) {\n            metadata['sendTemp'] = 'true';\n            msg.temperature = temp2;\n        }\n        else if(targetStartTotalMinutes3 <= currentTotalMinutes && targetEndTotalMinutes3 >= currentTotalMinutes) {\n            metadata['sendTemp'] = 'true';\n            msg.temperature = temp3;\n        }\n        else{\n            metadata['sendTemp'] = 'false';\n        }\n    }\n    else if(currentDay == 0 || currentDay == 6){\n        if(targetStartTotalMinutes4 <= currentTotalMinutes && targetEndTotalMinutes4 >= currentTotalMinutes) {\n            metadata['sendTemp'] = 'true';\n            msg.temperature = temp4;\n        }\n        else if(targetStartTotalMinutes5 <= currentTotalMinutes && targetEndTotalMinutes5 >= currentTotalMinutes) {\n            metadata['sendTemp'] = 'true';\n            msg.temperature = temp5;\n        }\n        else if(targetStartTotalMinutes6 <= currentTotalMinutes && targetEndTotalMinutes6 >= currentTotalMinutes) {\n            metadata['sendTemp'] = 'true';\n            msg.temperature = temp6;\n        }\n        else{\n            metadata['sendTemp'] = 'false';\n        }\n    }\n}\n\n\n\n\nreturn {msg: msg, metadata: metadata, msgType: msgType};\n\n\n\n\n//var scheduledStartDate = Date.parse(FullStartTime);\n//var scheduledEndDate = Date.parse(endDate);\n\n// msg.scheduled = scheduledStartDate;",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 641,
+          "layoutY": 29
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Check sendTemp",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return metadata['sendTemp'] === 'true';",
+          "tbelScript": "return msg.temperature > 20;"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 969,
+          "layoutY": 29
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+        "name": "save timeseries",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "defaultTTL": 0,
+          "skipLatestPersistence": false,
+          "useServerTs": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1279,
+          "layoutY": 46
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Check Mode Script",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1758095185682
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var check_vacation = metadata['shared_Vacation'];\nvar check_sleep = metadata['shared_Sleep'];\nvar check_eco = metadata['shared_Eco'];\nvar check_comfort = metadata['shared_Comfort'];\nvar check_scheduler = metadata['shared_Scheduler']\n\n\nif(check_eco == 'true' && check_scheduler == 'false' && check_vacation == 'false' && check_sleep == 'false' && check_comfort == 'false')\n{\n    msg.status = 'Eco Mode';\n}\nelse if(check_vacation == 'true' && check_sleep == 'false' && check_scheduler == 'false' && check_eco == 'false' && check_comfort == 'false')\n{\n    msg.status = 'Vacation Mode';\n}\nelse if(check_sleep == 'true' && check_eco == 'false' && check_vacation == 'false' && check_scheduler == 'false' && check_comfort == 'false')\n{\n    msg.status = 'Sleep mode';\n}\nelse if(check_scheduler == 'true' && check_eco == 'false' && check_sleep == 'false' && check_vacation == 'false' && check_comfort == 'false')\n{\n    msg.status = 'Schedule Mode';\n}\nelse if(check_sleep == 'false' && check_vacation == 'false' && check_eco == 'false' && check_scheduler == 'false' && check_comfort == 'true'){\n    msg.status = 'Comfort Mode';\n}\nelse if(check_sleep == 'false' && check_vacation == 'false' && check_eco == 'false' && check_scheduler == 'false' && check_comfort == 'false'){\n    msg.status = 'Normal Mode';\n}\n\nreturn {msg: msg, metadata: metadata, msgType: msgType};",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 699,
+          "layoutY": 507
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+        "name": "Save Status",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 2,
+        "configuration": {
+          "scope": "SHARED_SCOPE",
+          "notifyDevice": false,
+          "sendAttributesUpdatedNotification": false,
+          "updateAttributesOnlyOnValueChange": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1052,
+          "layoutY": 507
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.debug.TbMsgGeneratorNode",
+        "name": "ATTRIBUTES REQUEST",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1751550325771
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 2,
+        "configuration": {
+          "msgCount": 0,
+          "periodInSeconds": 1,
+          "scriptLang": "JS",
+          "jsScript": "var msg = {  };\nvar metadata = { };\nvar msgType = \"POST_ATTRIBUTES_REQUEST\";\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };",
+          "tbelScript": "var msg = { };\nvar metadata = {  };\nvar msgType = \"POST_ATTRIBUTES_REQUEST \";\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };",
+          "originatorId": "0de8dda0-ff31-11ef-b2fd-779b178049ec",
+          "originatorType": "DEVICE"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 41,
+          "layoutY": 554
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.metadata.TbGetAttributesNode",
+        "name": "Get Modes",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1751550325771
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "tellFailureIfAbsent": true,
+          "fetchTo": "METADATA",
+          "clientAttributeNames": [],
+          "sharedAttributeNames": [
+            "Eco",
+            "Vacation",
+            "Sleep",
+            "status",
+            "Scheduler",
+            "Comfort"
+          ],
+          "serverAttributeNames": [],
+          "latestTsKeyNames": [],
+          "getLatestValueWithTs": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 362,
+          "layoutY": 503
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Check Scheduler",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return metadata['shared_Scheduler'] === 'true';",
+          "tbelScript": "return metadata['shared_Scheduler'] === 'true';"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 308,
+          "layoutY": 30
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Check Comfort",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return metadata['shared_Comfort'] === 'true';",
+          "tbelScript": "return metadata['shared_Vacation'] === 'true';"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 406,
+          "layoutY": 390
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Comfort Script",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1758095185682
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var check_sleep = metadata['shared_Sleep'];\nvar check_eco = metadata['shared_Eco'];\nvar check_scheduler = metadata['shared_Scheduler'];\nvar check_vacation = metadata['shared_Vacation'];\nvar state = metadata['shared_state'];\n\nif(state == 'cooler')\n{\n    if(check_eco == 'false' && check_sleep == 'false' && check_scheduler == 'false' && check_vacation == 'false')\n    {\n        msg.temperature = 24;\n    }\n}\n\nif(state == 'heater')\n{\n    if(check_eco == 'false' && check_sleep == 'false' && check_scheduler == 'false' && check_vacation == 'false')\n    {\n        msg.temperature = 23;\n    }\n}\n\nreturn {msg: msg, metadata: metadata, msgType: msgType};",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 772,
+          "layoutY": 387
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+        "name": "Save Timeseries",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "defaultTTL": 0,
+          "skipLatestPersistence": false,
+          "useServerTs": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1132,
+          "layoutY": 379
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Sleep Script",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1758095185682
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var now = Date.now();\r\nvar state = metadata['shared_state'];\r\nvar check_vacation = metadata['shared_Vacation'];\r\nvar check_eco = metadata['shared_Eco'];\r\nvar check_comfort = metadata['shared_Comfort'];\r\nvar check_scheduler = metadata['shared_Scheduler'];\r\nvar check_sleep = metadata['shared_Sleep'];\r\n\r\n\r\nif (check_sleep === 'true' && !metadata['sleepEndTime']) {\r\n    metadata['sleepEndTime'] = now + (7 * 60 * 60 * 1000); \r\n}\r\n\r\n\r\nif (check_vacation === 'false' && check_eco === 'false' && check_scheduler === 'false' && check_comfort === 'false') {\r\n    \r\n    if (now < metadata['sleepEndTime']) {\r\n        if (state === 'cooler') {\r\n            msg.temperature = 26;\r\n        } else if (state === 'heater') {\r\n            msg.temperature = 20;\r\n        }\r\n    } else {\r\n        metadata['shared_Sleep'] = 'false';\r\n        delete metadata['sleepEndTime'];\r\n    }\r\n}\r\n\r\nreturn {msg: msg, metadata: metadata, msgType: msgType};\r\n\r\n\r\n",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 773,
+          "layoutY": 294
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Telemetry to Attribute Script",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 1757797312061
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var temp = metadata.temperature;\n\nmsg.temperature = temp;\n\nreturn {msg: msg, metadata: metadata, msgType: msgType};",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 672,
+          "layoutY": 596
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+        "name": "Save Attribute",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 2,
+        "configuration": {
+          "scope": "SHARED_SCOPE",
+          "notifyDevice": false,
+          "sendAttributesUpdatedNotification": false,
+          "updateAttributesOnlyOnValueChange": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1023,
+          "layoutY": 596
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.metadata.TbGetAttributesNode",
+        "name": "Get Telemetry",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "tellFailureIfAbsent": true,
+          "fetchTo": "METADATA",
+          "clientAttributeNames": [],
+          "latestTsKeyNames": [
+            "temperature"
+          ],
+          "serverAttributeNames": [],
+          "sharedAttributeNames": [],
+          "getLatestValueWithTs": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 367,
+          "layoutY": 592
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Telemetry to Attributes Script",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var temperature = metadata.temp;\n\nmsg.outdoor_temp = temperature;\n\nreturn {msg: msg, metadata: metadata, msgType: msgType};",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 652,
+          "layoutY": 728
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbChangeOriginatorNode",
+        "name": "Change Device",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "originatorSource": "ENTITY",
+          "entityType": "DEVICE",
+          "entityNamePattern": "Thermo Device",
+          "relationsQuery": {
+            "direction": "FROM",
+            "maxLevel": 1,
+            "filters": [
+              {
+                "relationType": "Contains",
+                "entityTypes": [],
+                "negate": false
+              }
+            ],
+            "fetchLastLevelOnly": false
+          }
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 968,
+          "layoutY": 718
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+        "name": "Save Attribute",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 2,
+        "configuration": {
+          "scope": "SHARED_SCOPE",
+          "notifyDevice": false,
+          "sendAttributesUpdatedNotification": false,
+          "updateAttributesOnlyOnValueChange": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1278,
+          "layoutY": 676
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.debug.TbMsgGeneratorNode",
+        "name": "ATTRIBUTES REQUEST for Weather Device",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 2,
+        "configuration": {
+          "msgCount": 0,
+          "periodInSeconds": 1,
+          "scriptLang": "JS",
+          "jsScript": "var msg = {  };\nvar metadata = {  };\nvar msgType = \"POST_ATTRIBUTES_REQUEST\";\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };",
+          "tbelScript": "var msg = {  };\nvar metadata = { };\nvar msgType = \"POST_ATTRIBUTES_REQUEST\";\n\nreturn { msg: msg, metadata: metadata, msgType: msgType };",
+          "originatorId": "9e741280-8cbd-11f0-8113-b77bc2497446",
+          "originatorType": "DEVICE"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 52,
+          "layoutY": 742
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.metadata.TbGetAttributesNode",
+        "name": "Get temp",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "tellFailureIfAbsent": true,
+          "fetchTo": "METADATA",
+          "clientAttributeNames": [],
+          "sharedAttributeNames": [],
+          "serverAttributeNames": [],
+          "latestTsKeyNames": [
+            "temp"
+          ],
+          "getLatestValueWithTs": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 357,
+          "layoutY": 735
+        }
+      }
+    ],
+    "connections": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 2,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 5,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 8,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 17,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 18,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 2,
+        "toIndex": 3,
+        "type": "True"
+      },
+      {
+        "fromIndex": 3,
+        "toIndex": 4,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 5,
+        "toIndex": 6,
+        "type": "True"
+      },
+      {
+        "fromIndex": 6,
+        "toIndex": 7,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 8,
+        "toIndex": 21,
+        "type": "True"
+      },
+      {
+        "fromIndex": 10,
+        "toIndex": 11,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 11,
+        "toIndex": 12,
+        "type": "True"
+      },
+      {
+        "fromIndex": 13,
+        "toIndex": 14,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 15,
+        "toIndex": 16,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 15,
+        "toIndex": 24,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 16,
+        "toIndex": 13,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 17,
+        "toIndex": 10,
+        "type": "True"
+      },
+      {
+        "fromIndex": 18,
+        "toIndex": 19,
+        "type": "True"
+      },
+      {
+        "fromIndex": 19,
+        "toIndex": 20,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 21,
+        "toIndex": 9,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 22,
+        "toIndex": 23,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 24,
+        "toIndex": 22,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 25,
+        "toIndex": 26,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 26,
+        "toIndex": 27,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 28,
+        "toIndex": 29,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 29,
+        "toIndex": 25,
+        "type": "Success"
+      }
+    ],
+    "ruleChainConnections": null
+  }
+}

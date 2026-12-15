@@ -1,0 +1,278 @@
+{
+  "title": "Thermostat dashboard",
+  "image": null,
+  "mobileHide": false,
+  "mobileOrder": null,
+  "configuration": {
+    "description": "",
+    "widgets": {
+      "94137da3-e3ee-ef69-b39e-bde292d08d70": {
+        "typeFullFqn": "tenant.current_temp",
+        "type": "latest",
+        "sizeX": 9.5,
+        "sizeY": 9,
+        "config": {
+          "datasources": [
+            {
+              "type": "device",
+              "name": "",
+              "deviceId": "0de8dda0-ff31-11ef-b2fd-779b178049ec",
+              "dataKeys": [
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "temperature",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.07918180752077464
+                },
+                {
+                  "name": "status",
+                  "type": "attribute",
+                  "label": "status",
+                  "color": "#607d8b",
+                  "settings": {},
+                  "_hash": 0.2669362514822802
+                },
+                {
+                  "name": "final_temperature",
+                  "type": "timeseries",
+                  "label": "final_temperature",
+                  "color": "#8bc34a",
+                  "settings": {},
+                  "_hash": 0.3888439524996915
+                },
+                {
+                  "name": "energy_consumption_Wh",
+                  "type": "timeseries",
+                  "label": "energy_consumption_Wh",
+                  "color": "#3f51b5",
+                  "settings": {},
+                  "_hash": 0.9679861197815112
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            },
+            {
+              "type": "device",
+              "deviceId": "9e741280-8cbd-11f0-8113-b77bc2497446",
+              "dataKeys": [
+                {
+                  "name": "temp",
+                  "type": "timeseries",
+                  "label": "temp 2",
+                  "color": "#9c27b0",
+                  "settings": {},
+                  "_hash": 0.7148610302784368
+                },
+                {
+                  "name": "humidity",
+                  "type": "timeseries",
+                  "label": "humidity",
+                  "color": "#9c27b0",
+                  "settings": {},
+                  "_hash": 0.1493315889944441
+                },
+                {
+                  "name": "feelslike",
+                  "type": "timeseries",
+                  "label": "feelslike",
+                  "color": "#8bc34a",
+                  "settings": {},
+                  "_hash": 0.6670410912352434
+                },
+                {
+                  "name": "weather",
+                  "type": "timeseries",
+                  "label": "weather",
+                  "color": "#3f51b5",
+                  "settings": {},
+                  "_hash": 0.17565162482500218
+                },
+                {
+                  "name": "city",
+                  "type": "timeseries",
+                  "label": "city",
+                  "color": "#e91e63",
+                  "settings": {},
+                  "_hash": 0.9680114581640051
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "timewindow": {
+            "displayValue": "",
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 1,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "quickInterval": "CURRENT_DAY",
+              "hideInterval": false,
+              "hideLastInterval": false,
+              "hideQuickInterval": false
+            },
+            "history": {
+              "historyType": 0,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "fixedTimewindow": {
+                "startTimeMs": 1751279813983,
+                "endTimeMs": 1751366213983
+              },
+              "quickInterval": "CURRENT_DAY",
+              "hideInterval": false,
+              "hideLastInterval": false,
+              "hideFixedInterval": false,
+              "hideQuickInterval": false
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 25000
+            }
+          },
+          "showTitle": false,
+          "backgroundColor": "#F0F8FF",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {},
+          "title": "Attributes card",
+          "decimals": null,
+          "useDashboardTimewindow": true,
+          "displayTimewindow": true,
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "dropShadow": false,
+          "enableFullscreen": true,
+          "widgetStyle": {},
+          "widgetCss": "",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "pageSize": 1024,
+          "noDataDisplayMessage": ""
+        },
+        "row": 0,
+        "col": 0,
+        "id": "94137da3-e3ee-ef69-b39e-bde292d08d70"
+      }
+    },
+    "states": {
+      "default": {
+        "name": "Tutorial",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "94137da3-e3ee-ef69-b39e-bde292d08d70": {
+                "sizeX": 24,
+                "sizeY": 12,
+                "row": 0,
+                "col": 0
+              }
+            },
+            "gridSettings": {
+              "layoutType": "default",
+              "backgroundColor": "#eeeeee",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": true,
+              "backgroundSizeMode": "100%"
+            }
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "0f2eb70f-a349-8a09-4628-a226c1e2b543": {
+        "id": "0f2eb70f-a349-8a09-4628-a226c1e2b543",
+        "alias": "thermometer",
+        "filter": {
+          "type": "deviceType",
+          "resolveMultiple": true,
+          "deviceTypes": [
+            "thermo-sensor"
+          ],
+          "deviceNameFilter": ""
+        }
+      }
+    },
+    "filters": {
+      "fdc0f591-4e02-803f-1dce-38d619a3cf6b": {
+        "id": "fdc0f591-4e02-803f-1dce-38d619a3cf6b",
+        "filter": "a",
+        "keyFilters": [
+          {
+            "key": {
+              "type": "TIME_SERIES",
+              "key": "a"
+            },
+            "valueType": "STRING",
+            "predicates": [
+              {
+                "keyFilterPredicate": {
+                  "operation": "EQUAL",
+                  "value": {
+                    "defaultValue": "25",
+                    "dynamicValue": null
+                  },
+                  "ignoreCase": false,
+                  "type": "STRING"
+                },
+                "userInfo": {
+                  "editable": true,
+                  "label": "",
+                  "autogeneratedLabel": true,
+                  "order": 0
+                }
+              }
+            ]
+          }
+        ],
+        "editable": true
+      }
+    },
+    "timewindow": {
+      "hideAggregation": false,
+      "hideAggInterval": false,
+      "hideTimezone": false,
+      "selectedTab": 1,
+      "history": {
+        "historyType": 1,
+        "fixedTimewindow": {
+          "startTimeMs": 1747083600000,
+          "endTimeMs": 1747688399999
+        },
+        "interval": 1210000,
+        "hideInterval": false,
+        "hideLastInterval": false,
+        "hideQuickInterval": false
+      },
+      "aggregation": {
+        "type": "AVG",
+        "limit": 25000
+      }
+    },
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": false,
+      "showDashboardsSelect": true,
+      "showEntitiesSelect": true,
+      "showDashboardTimewindow": true,
+      "showDashboardExport": true,
+      "toolbarAlwaysOpen": true
+    }
+  },
+  "name": "Thermostat dashboard",
+  "resources": []
+}

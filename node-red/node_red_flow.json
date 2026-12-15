@@ -1,0 +1,168 @@
+[
+    {
+        "id": "2ac4af39e76d44dc",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "e5fc229455aa386e",
+        "type": "inject",
+        "z": "2ac4af39e76d44dc",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "120",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 250,
+        "y": 220,
+        "wires": [
+            [
+                "127b8651a26ecce6"
+            ]
+        ]
+    },
+    {
+        "id": "127b8651a26ecce6",
+        "type": "http request",
+        "z": "2ac4af39e76d44dc",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.openweathermap.org/data/2.5/weather?q=Thessaloniki,GR&appid=a0842fc5f5ae386267559801169eebb8&units=metric",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 490,
+        "y": 140,
+        "wires": [
+            [
+                "1c2d494beffc6585",
+                "320acff78e597526"
+            ]
+        ]
+    },
+    {
+        "id": "1c2d494beffc6585",
+        "type": "function",
+        "z": "2ac4af39e76d44dc",
+        "name": "function 1",
+        "func": "msg.payload = {\n    temp: msg.payload.main.temp,\n    humidity: msg.payload.main.humidity,\n    feelslike: msg.payload.main.feels_like,\n    weather: msg.payload.weather[0].main,\n    city: msg.payload.name\n};\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 160,
+        "wires": [
+            [
+                "35e93fa9fe7d0275",
+                "680ef52b4182c5d3"
+            ]
+        ]
+    },
+    {
+        "id": "320acff78e597526",
+        "type": "debug",
+        "z": "2ac4af39e76d44dc",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "35e93fa9fe7d0275",
+        "type": "debug",
+        "z": "2ac4af39e76d44dc",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "680ef52b4182c5d3",
+        "type": "mqtt out",
+        "z": "2ac4af39e76d44dc",
+        "name": "",
+        "topic": "v1/devices/me/telemetry",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9706caada94aa2f1",
+        "x": 1150,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "9706caada94aa2f1",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    }
+]
