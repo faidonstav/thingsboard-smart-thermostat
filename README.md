@@ -2,13 +2,25 @@
 
 A smart-home thermostat built on the [ThingsBoard](https://thingsboard.io/) IoT platform. It has a custom dashboard widget, a rule chain with five operating modes, live outdoor weather from OpenWeatherMap, and a Python simulation of a room's thermal behaviour with a hysteresis-controlled HVAC.
 
-> **Diploma thesis project** — Integrated Master's in Electrical and Computer Engineering, Democritus University of Thrace (specialization: Electronics), 2025.
-> Thesis title: *<add your thesis title here>* · Supervisor: *<add supervisor name>*
 
-<!-- Add a screenshot or GIF of the dashboard here. This is the most important part of the README. -->
 ![Dashboard](docs/dashboard.png)
 
----
+
+## Table of Contents
+
+- [Features](#features)
+- [Custom Widgets](#custom-widgets)
+- [Architecture and Data Flow](#architecture-and-data-flow)
+- [Technologies](#technologies)
+- [Thermal model](#thermal-model)
+- [Repository Structure](#repository-structure)
+- [Prerequisites](#prerequisites)
+- [Installation and Execution](#installation-and-execution)
+- [Usage](#usage)
+- [Future Improvements](#future-improvements)
+- [Reference](#reference)
+- [License](#license)
+
 
 ## Features
 
@@ -49,7 +61,6 @@ The dashboard consists of individual widgets that bring together the thermostat'
   | Normal    | user-defined | user-defined |
 
 
----
 
 ## Architecture and Data Flow
 
@@ -127,7 +138,6 @@ dT/dt = [ (T_out − T_in) / R + P_hvac ] / C
 
 The controller is an on/off thermostat with hysteresis. In heater mode, it turns on at `setpoint − deadband` and off at `setpoint + deadband`. Cooler mode is the mirror image. Energy use is the integral of HVAC power over the run, reported in Wh.
 
----
 
 ## Repository structure
 
@@ -147,7 +157,6 @@ The controller is an on/off thermostat with hysteresis. In heater mode, it turns
 └── README.md
 ```
 
----
 
 ## Prerequisites
 The following tools and services are required before running the project:
@@ -158,7 +167,6 @@ The following tools and services are required before running the project:
 - A free [OpenWeatherMap](https://openweathermap.org/api) API key
 - MQTT communication between the individual services.
 > The exact versions depend on the versions of the tools used during implementation. Version constraints are not specified here.
----
 
 ## Installation and Execution
 
@@ -254,7 +262,6 @@ Environment variables:
 | `TB_ACCESS_TOKEN` | Access token of Thermo Device |
 | `TB_MQTT_CLIENT_ID` | MQTT client ID (if using client-ID authentication) |
 
----
 
 ## Usage
 
@@ -264,38 +271,26 @@ Environment variables:
 4. To use the scheduler, enter times and temperatures in the Workdays / Weekend panels, press **Save** on each slot, then enable **Scheduler**.
 5. Watch the simulated room temperature and energy consumption update after each simulation run.
 
----
+## Future Improvements
 
+Possible directions for further development include:
 
----
+- Integration with real sensors and HVAC actuators.
+- Expanding the dashboard with additional smart building parameters.
+- Adding more automations and operating scenarios.
+- Improving energy consumption analysis.
+- Evaluating the application under real operating conditions.
 
-## Known limitations
-
-- The Scheduler script converts times with a hardcoded `−3` hour offset to match the local time zone. It does not adapt to daylight saving time.
-- Sleep mode's 7-hour timer is stored in message metadata, which doesn't persist between rule-chain runs. The timer therefore doesn't work as intended.
-- Mode precedence is implicit: a mode preset only applies when all other modes are off.
-- The simulation runs in fixed 300-second batches and shows a Matplotlib window after each run.
-- Weather location (Thessaloniki) is hardcoded in the Node-RED flow.
-
----
-
-## Future work
-
-- Per-slot scheduler time zones and day-of-week selection
-- Persistent sleep timer using server attributes
-- Multiple rooms / zones
-- A more detailed thermal model (multiple nodes, solar gains)
-
----
 
 ## Reference
 
 This project is based on the diploma thesis:
 
 **Faidon Stavridis**,  
-*User interfaces for smart buildings*,  
+*User Interfaces (widgets) for Smart Homes*,  
 Department of Electrical and Computer Engineering,  
 Democritus University of Thrace, August 2025.
+
 ## License
 
 Released under the MIT License. See [LICENSE](LICENSE).

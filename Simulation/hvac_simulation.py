@@ -3,10 +3,18 @@ import numpy as np
 import matplotlib.pyplot as plt
 import json
 import time
+import os
+from dotenv import load_dotenv
+
+load_dotenv() # reads .env into environment variables
+
+
 
 # ThingsBoard MQTT Broker
-THINGSBOARD_HOST = "localhost"   
-ACCESS_TOKEN = "7izVEYHp5ch8VH9KWWyh"  
+THINGSBOARD_HOST = os.getenv("TB_HOST", "localhost")
+ACCESS_TOKEN = os.getenv("TB_ACCESS_TOKEN")
+CLIENT_ID = os.getenv("TB_MQTT_CLIENT_ID")
+
 ATTRIBUTE_NAMES = ["temperature", "outdoor_temp", "state"] 
 
 last_value = None
@@ -80,7 +88,7 @@ def on_message(client, userdata, msg):
   
 
 # ----------------------------------------------------
-client = mqtt.Client(client_id="pvyntd4ux7f0upyy750c")
+client = mqtt.Client(client_id=CLIENT_ID)
 #client.username_pw_set(ACCESS_TOKEN)
 client.on_connect = on_connect
 client.on_message = on_message

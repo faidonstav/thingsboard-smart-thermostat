@@ -44,7 +44,7 @@
         "method": "GET",
         "ret": "obj",
         "paytoqs": "ignore",
-        "url": "https://api.openweathermap.org/data/2.5/weather?q=Thessaloniki,GR&appid=a0842fc5f5ae386267559801169eebb8&units=metric",
+        "url": "https://api.openweathermap.org/data/2.5/weather?q=Thessaloniki,GR&appid={OPENWEATHER_API_KEY}&units=metric",
         "tls": "",
         "persist": false,
         "proxy": "",

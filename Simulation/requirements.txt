@@ -1,0 +1,5 @@
+# paho-mqtt 2.x changed the Client() constructor; the script is written for 1.x
+paho-mqtt>=1.6.1,<2.0
+numpy>=1.24
+matplotlib>=3.7
+python-dotenv>=1.0
